@@ -1,0 +1,49 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: my-vehicle-dashboard2
+  description: 車両ダッシュボードシミュレーター
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    argocd/app-name: my-vehicle-dashboard2-dev
+    github.com/project-slug: kmotojim-rhdh-practice/my-vehicle-dashboard2
+  tags:
+    - java
+    - quarkus
+    - mobility
+    - dashboard
+spec:
+  type: service
+  lifecycle: production
+  owner: user:default/kmotojim
+  system: smart-mobility
+  providesApis:
+    - my-vehicle-dashboard2-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: my-vehicle-dashboard2-api
+  description: my-vehicle-dashboard2 REST API
+spec:
+  type: openapi
+  lifecycle: production
+  owner: user:default/kmotojim
+  definition: |
+    openapi: "3.0.0"
+    info:
+      title: Vehicle State API
+      version: 1.0.0
+    paths:
+      /api/vehicle/state:
+        get:
+          summary: Get current vehicle state
+          responses:
+            '200':
+              description: Current vehicle state
+      /api/vehicle/accelerate:
+        post:
+          summary: Accelerate vehicle
+      /api/vehicle/decelerate:
+        post:
+          summary: Decelerate vehicle
